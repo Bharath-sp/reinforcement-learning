@@ -68,7 +68,7 @@ Bellman optimality equations are non-linear. In general, there are no closed for
 
 Which means
 
-Any optimal policy can be subdivided into two components; an optimal first action (which helps us reach stem:[s']),followed by an optimal policy from successor state stem:[s'].
+Any optimal policy can be subdivided into two components; an optimal first action (which helps us reach stem:[s']), followed by an optimal policy from successor state stem:[s'].
 ====
 
 Most of the problems of finding optimal solution typically have two characteristics:
@@ -90,7 +90,7 @@ The core idea of value iteration is to perform the above updates iteratively on 
 
 image::.\images\value_iter_algo.png[align='left', 700, 400]
 
-We start with any initial value function. stem:[K] can be stem:[10^3, 10^6, \dots].
+We start with any initial value function for all stem:[s \in \mathcal{S}]. stem:[K] can be stem:[10^3, 10^6, \dots].
 
 Say we are at stem:[s]. Let's assume that stem:[V_1(s)=0 \, \forall s \in \mathcal{S}]. Therefore, stem:[V_1(s')=0]. We know stem:[\mathcal{P}^a_{ss'}], stem:[\mathcal{R}^a_{ss'}] and stem:[\gamma], so using the update equation, we can find stem:[V_2(s)]. From our initilization, stem:[V_1(s)] was 0, now, we have got an improved estimate of value at state stem:[s] at iteration 2.
 

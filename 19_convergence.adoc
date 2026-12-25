@@ -36,7 +36,7 @@ image::.\images\online_q_learning_algo.png[align='left', 600, 400]
 
 We perform the gradient update for every step in the trajectory, that is, for every transition stem:[(s,a,r,s')]. But as the target is moving for every iteration (the subsequent stem:[y] is computed from the Q network with the updated parameters stem:[\phi_{n+1}]), the gradient descent update is not valid.
 
-Therefore, when we try to do online learning with the TD -based fitted V and Q iteration algorithms, we get into two problems:
+Therefore, when we try to do online learning with the TD-based fitted V and Q iteration algorithms, we get into two problems:
 
 . The subsequent samples are sequentially correlated.
 . The target is changed for every sample; it is changed very fast. In the fitted Q iteration, we kept the same target for at least stem:[K] samples.

@@ -7,7 +7,7 @@
 == Definition ==
 Given a RL problem, we need to first cast it as an MDP. And the goal is to find the best possible sequence of actions (an optimal policy).
 
-The action-value function stem:[Q(s,a)] under policy stem:[\pi] is the expected return starting from state stem:[s] and taking action stem:[a], and then following the policy stem:[\pi] from the next state.
+The action-value function stem:[Q(s,a)] under policy stem:[\pi] is the expected total discounted return starting from state stem:[s] and taking action stem:[a], and then following the policy stem:[\pi] from the next state.
 
 [stem]
 ++++
@@ -101,7 +101,7 @@ Solving an MDP means finding a policy stem:[\pi_*] as follows:
 
 [stem]
 ++++
-\pi_* = \arg \max_{\pi} \left[ \mathbb{E} \left( \sum_{t=0}^\infty \gamma^t r_{t+1} \right)\right]
+\pi_* = \arg \max_{\pi} \left[ \mathbb{E}_{\pi} \left( \sum_{t=0}^\infty \gamma^t r_{t+1} \right)\right]
 ++++
 
 Typically when we specify the policy without any state (thus the expectation is unconditional), it is assummed that it is from the intial state stem:[s_0].

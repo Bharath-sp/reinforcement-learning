@@ -52,7 +52,7 @@ image::.\images\rl_framework.png[align='center', 300, 200]
 
 We then start a new game, and proceed as before. The learning from the previous iterations can be stored in the form of weight coefficients (the same that we do in neural network training with each batch of data).
 
-NOTE: The reward is structured by the environment. And the environment is designed by the modeller according to the task.
+NOTE: The reward is environment specific; and is designed by the modeller according to the task.
 
 The challenges in RL problems are:
 
@@ -68,7 +68,14 @@ NOTE: We deal with only single agent setting RL problems. The opponent will be h
 
 Learning by trial and error: Random actions by agent is similar to exploration. Reward obtained from doing random actions can be remembered in terms of updating the policy or value function. The learning comes from the reward. Examples of learning by trial and error: Thondrike's Cat psychophysical experiment. The law of effect (1898) states that any behaviour that is followed by pleasant consequences is likely to be repeated, and any behaviour that is followed by unpleasant consequences is likely to be stopped. The actions that result in pleasant consequences are given higher probability than other actions, over the time after learning.
 
-In Pavlov's dog experiment, the dog starts salivating in anticipation of food once it is shown the tuning fork. The dog associates the state with a future reward. Through this experiment, it is shown that there can be an element of time in learning. The idea of learning by trial and run and learning across time was combined into a method called *Temporal Difference*. Temporal difference learning is an approach to learning how to predict a quantity that depends on future values of a given signal. TD learning forms the basis of almost all RL algorithms that we see today.
+In Pavlov's dog experiment, the dog starts salivating in anticipation of food once it is shown the tuning fork. The dog associates the state with a future reward. Through this experiment, it is shown that there can be an element of time in learning. The idea of learning by trial and run and learning across time was combined into a method called *Temporal Difference*. Temporal difference learning is an approach to learn how to predict a future value by updating the prediction based on the difference between its current and next-step estimates.
+
+[stem]
+++++
+V(s) = V(s) + \alpha[ R + \gamma V(s') - V(s)]
+++++
+
+where stem:[V(s)] is the value of the current state, stem:[V(s')] is the value of the next state. TD learning forms the basis of almost all RL algorithms that we see today.
 
 Markov Decision Process (Bellman, 1957) is used as a framework to model and solve sequential decision problems.
 

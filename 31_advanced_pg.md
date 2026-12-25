@@ -197,6 +197,8 @@ where $A_t$ is the advantage estimate. The formula may be slightly incorrect. Th
 
 Clipping prevents the new policy $\pi_{\theta_{k+1}}$ to go far away from $\pi_{\theta_k}$.
 
+NOTE: PPO doesn't carry any theoretical guarantee, but works well in practice. Other popular advanced policy gradient methods are Natural Policy Gradient and TRPO. They both carry theoretical guarantee.
+
 
 
 

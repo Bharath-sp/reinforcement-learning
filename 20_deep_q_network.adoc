@@ -18,7 +18,7 @@ Starting from stem:[s], we pick an action suggested by an exploratory (random) p
 
 image::.\images\replay_buffer_01.png[align='center', 300, 200]
 
-We use an stem:[\epsilon-] greedy policy (starting with \epsilon=1 - a complete random policy) to periodically feed the buffer with newer experiences. When the buffer is full, we can't insert any more transitions into it; we should eject something out to insert a new one. The simplest mechanism to do this is FIFO, where the oldest transitions is discarded.
+We use an stem:[\epsilon-] greedy policy (starting with stem:[\epsilon=1], a complete random policy) to periodically feed the buffer with newer experiences. When the buffer is full, we can't insert any more transitions into it; we should eject something out to insert a new one. The simplest mechanism to do this is FIFO, where the oldest transitions is discarded.
 
 From this saved buffer, we sample a random mini-batch of transitions stem:[B << N], say stem:[B=100], to perform regression. Random sampling ensures the samples are no longer correlated. Variance of the gradient estimate will also be low compared to the gradient computed using one sample. This is equivalent to sampling stem:[K] transitions arbitrarily in the fitted Q iteration algorithm. But the fitted Q doesn't allow us to do online learning; replay buffers on the other hand allow us to implement the learning in an online fashion.
 

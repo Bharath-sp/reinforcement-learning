@@ -108,7 +108,7 @@ With 'sunny' as the start state, possible Markov chain realizations are
 * stem:[\{S, R, R, S, \dots\}]
 * stem:[\{S, S, R, R, \dots\}], etc.
 
-These are different realizations of the stochastic sequence.
+These are different realizations of the Markov chain.
 
 We made an important assumption in arriving at the above expression. That is, the one-step transition probability matrix stem:[\mathcal{P}] stays constant through time or independent of time, i.e., the state transition probabilities don't change across time. The transition probabilities depend on the length of time interval stem:[[t_1, t_2\]], but not on the exact time instances.
 
@@ -116,7 +116,7 @@ Markov chains generated using such transition matrices are called *homogeneous* 
 
 [NOTE]
 ====
-I.I.D observations trivially satisfy the Markov property as each observation is independent.
+A sequence of I.I.D random variables trivially satisfy the Markov property as each observation is independent.
 [stem]
 ++++
 P(S_{t+1} = s_{t+1} \, | \, s_t) = P(S_{t+1} =s_{t+1} \, | \, s_1, \dots, s_t) = P(S_{t+1} = s_{t+1})

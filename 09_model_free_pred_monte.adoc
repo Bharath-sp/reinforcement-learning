@@ -10,7 +10,7 @@ The Dynamic Programming algorithms (the value iteration and policy iteration) as
 * Given an MDP stem:[(<\mathcal{S}, \mathcal{A}, \mathcal{P}, \mathcal{R}, \gamma>)] and a policy stem:[\pi], the problem of evaluating stem:[V^{\pi}(s)] is called *prediction*.
 * Given an MDP stem:[(<\mathcal{S}, \mathcal{A}, \mathcal{P}, \mathcal{R}, \gamma>)], the problem of evaluating the optimal value function stem:[V_*(s)] or optimal policy stem:[\pi_*] is called *control*.
 
-In general, in RL Settings, we don't have knowledge of stem:[\mathcal{P}^{a}_{ss'}] and stem:[\mathcal{R}] (both or either). We get to know about these two only through experience (after taking actions in certain states). The goal is still to determine the optimal sequence of actions such that the total discounted future reward is maximum. We try to find either stem:[V_*(s), Q_*(s,a)] or stem:[\pi_*].
+In general, in RL Settings, we don't have knowledge of stem:[\mathcal{P}^{a}_{ss'}] and stem:[\mathcal{R}] (both or either). We get to know about these two only through experience (after taking actions in certain states). The goal is still to determine the optimal sequence of actions such that the total discounted return is maximum. We try to find either stem:[V_*(s), Q_*(s,a)] or stem:[\pi_*].
 
 In this setting, the problem of finding the optimal policy can be broken down into two steps: Prediction and Control. The prediction problem is about finding the value of any given policy, that is, evaluate a policy in a model free setting. The control problem is about finding an optimal policy.
 

@@ -7,7 +7,7 @@
 == Policy ==
 Can we come up with a formal way to describe how to take actions?
 
-Being at state stem:[s], the goal is to choose a sequence of actions such that the expected total discounted future reward stem:[\mathbb{E}(G_t \, | \, S_t = s)] (the value function) is maximized where
+Being at state stem:[s], the goal is to choose a sequence of actions such that the expected total discounted return stem:[\mathbb{E}(G_t \, | \, S_t = s)] (the value function) is maximized where
 
 [stem]
 ++++
@@ -48,7 +48,7 @@ Given an MDP and a policy stem:[\pi], we define the value of a policy as follows
 
 *State-Value Function:*
 
-The value stem:[V^{\pi}(s)] of state stem:[s] under policy stem:[\pi] is the expected (discounted) total return starting from state stem:[s] and then following the policy stem:[\pi].
+The value stem:[V^{\pi}(s)] of state stem:[s] under policy stem:[\pi] is the expected (discounted) total return starting from state stem:[s] and following the policy stem:[\pi].
 
 [stem]
 ++++
@@ -99,7 +99,7 @@ For the value of state A under stem:[\pi_f], we are actually calculating two-ste
 V^{\pi_f}(A) & = \mathbb{E}_{\pi} \left( \sum_{k=0}^2 \gamma^k r_{t+k+1} \, | \, S_t = A \right) \\
 & = \mathbb{E} \left( r_{t+1} + \gamma r_{t+2} \, | \, S_t = A \right) \\
 & = \mathbb{E} \left( r_{t+1} \, | \, S_t = A \right) + \gamma \mathbb{E} \left(r_{t+2} \, | \, S_t = A \right) \\
-& = \sum_a \pi(a \, | \, A) \cdot \sum_{s'} \mathcal{P}^{a}_{ss'} \cdot \mathcal{R}_{ss'}^a + \gamma \left[ \sum_a \pi(a \, | \, A) \cdot \sum_{s'} \mathcal{P}^{a}_{ss'} \cdot \sum_{a'} \pi(a' \, | \, s') \cdot \sum_{s''} \mathcal{P}^{a}_{s's''} \cdot \mathcal{R}_{s's''}^{a'} \right] \\
+& = \sum_a \pi(a \, | \, A) \cdot \sum_{s'} \mathcal{P}^{a}_{ss'} \cdot \mathcal{R}_{ss'}^a + \gamma \left[ \sum_a \pi(a \, | \, A) \cdot \sum_{s'} \mathcal{P}^{a}_{ss'} \cdot \sum_{a'} \pi(a' \, | \, s') \cdot \sum_{s''} \mathcal{P}^{a'}_{s's''} \cdot \mathcal{R}_{s's''}^{a'} \right] \\
 & = \mathcal{R}_{AB}^{a_1} + \mathcal{R}_{BG_2}^{a_1} = 1 + 10 = 11
 \end{align*}
 ++++
@@ -246,7 +246,7 @@ The value of the states under stem:[\pi_1] is
 * stem:[V^{\pi_1}(B) = 0.9 * [-10 + V^{\pi_1}(D)\] + 0.1 * [-10 + V^{\pi_1}(A)\]]
 * stem:[V^{\pi_1}(C) = 0.9 * [-10 + V^{\pi_1}(A)\] + 0.1 * [-10 + V^{\pi_1}(D)\]]
 
-On solving this system of linear equations, we get
+When solving using the matrix formulation, remove the row and column of stem:[D] from stem:[\mathcal{P}^{\pi}]. Then, on solving this system of linear equations with stem:[\gamma=1], we get
 
 [stem]
 ++++
@@ -305,4 +305,4 @@ But in our example above, we observe that for some states stem:[\pi_1] is better
 * If there are more than one optimal policy, all optimal policies achieve the same value function, stem:[V^{\pi_*}(s) = V_*(s)], for all states of the MDP. This says that the optimal policies stem:[\pi_*] can be many, but stem:[V^{\pi_*}(s)] is unique.
 ====
 
-For the given MDP, we hunt either for the optimal policy stem:[\pi_*] (in the policy space) or the optimal value function stem:[V_*(s)] (in the value function space). If we find stem:[\pi_*], we can easily find stem:[V_*], and vice-versa. Solving an MDP refers to finding the optimal policy.
+For the given MDP, we hunt either for one of the optimal policies stem:[\pi_*] (in the policy space) or the optimal value function stem:[V_*(s)] (in the value function space). If we find stem:[\pi_*], we can easily find stem:[V_*], and vice-versa. Solving an MDP refers to finding the optimal policy.

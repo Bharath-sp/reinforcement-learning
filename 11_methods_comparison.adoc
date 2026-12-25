@@ -81,7 +81,7 @@ The estimator is
 
 [stem]
 ++++
-V(s) = \frac{1}{k} \sum_{i=1}^k \left[ r^i_{t+1} + \gamma V^i(s_{t+1}) \right]
+V(s) = \frac{1}{k} \sum_{i=1}^k \left[ r^i_{t+1} + \gamma V(s^i_{t+1}) \right]
 ++++
 
 Taking expectation

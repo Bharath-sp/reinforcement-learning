@@ -5,7 +5,7 @@
 :toc:
 
 == Monte Carlo based Fitted V Iteration ==
-Consider a MDP with a finite horizon stem:[H] or with an episodic setting. Given a policy stem:[\pi], say we rolled out stem:[M]trajectories, then the estimate of stem:[V^{\pi}(s)] can be written as: 
+Consider a MDP with a finite horizon stem:[H] or with an episodic setting. Given a policy stem:[\pi], say we rolled out stem:[M] trajectories, then the estimate of stem:[V^{\pi}(s)] can be written as: 
 
 [stem]
 ++++
@@ -67,7 +67,7 @@ Here stem:[N] is the number of times we want to regress, that is, update the par
 
 In the supervised learning setting, the function we want to learn is fixed. Say the underlying true function is stem:[y= f(x)=x^2]. All the training samples are derived from this fixed function.
 
-But here when stem:[N=1] we obtain the target stem:[y_i]'s using the network parameterized by stem:[\phi_1]. When stem:[N=2] we get the target stem:[y_i]'s using the network parameterized by stem:[\phi_2]. In each iteration, the target is obtained from a different function. This is known as the *moving target* problem. We can't get away with this problem. But as we are taking stem:[K] input-output pairs in each iteration by keeping the same target, this problem is kind of mitigated.
+But here when stem:[j=1] we obtain the target stem:[y_i]'s using the network parameterized by stem:[\phi_1]. When stem:[j=2] we get the target stem:[y_i]'s using the network parameterized by stem:[\phi_2]. In each iteration, the target is obtained from a different function. This is known as the *moving target* problem. We can't get away with this problem. But as we are taking stem:[K] input-output pairs in each iteration by keeping the same target, this problem is kind of mitigated.
 
 One of the advantages of TD methods over MC methods is that we can do online learning. That is, as soon as we get the quadruple stem:[(s, a, r, s')], we update the value function. Then, we move from stem:[s'] to its next state, and keep moving forward in the same trajectory. But here we sample stem:[K] states arbitrarily and obtain the quadruple for each of those selected states just to have all the input-output pairs *independent* of each other. The quadruple stem:[(s', a', r', s'')] will be dependent (sequentially correlated) on stem:[(s, a, r, s')] if we go along the same trajectory. Therefore, the algorithm is not suitable for online learning.
 

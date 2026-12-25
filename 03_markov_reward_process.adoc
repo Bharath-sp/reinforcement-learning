@@ -9,7 +9,7 @@ A Markov reward process is a tuple stem:[<\mathcal{S}, \mathcal{P}, \mathcal{R},
 
 * stem:[\mathcal{S}]: (Finite) set of states
 * stem:[\mathcal{P}]: State transition probability
-* stem:[\mathcal{R}]: a function of state stem:[s_t]; it defines the value associated with the state. Reward for being in state stem:[s_t] is given by a function stem:[\mathcal{R}]: stem:[r_{t+1} = \mathcal{R}(s_t)].
+* stem:[\mathcal{R}]: a function of state stem:[s_t]. Reward for being in state stem:[s_t] is given by a function stem:[\mathcal{R}]: stem:[r_{t+1} = \mathcal{R}(s_t)].
 +
 stem:[\mathcal{R}] can be a stochastic or deterministic function. And sometimes it can depend on both stem:[s_t] and stem:[s_{t+1}].
 
@@ -29,12 +29,12 @@ If we get to state stem:[s_1], we get a reward of -6. For the Markov chain stem:
 .Snakes and Ladders
 image::.\images\mrp_eg_02.png[align='center',300, 200]
 
-The stochastic sequences from the snakes and ladders problem will satisfy the Markov property. Therefore, the underlying stochastic sequence is a Markov process. It is important to note that there is no notion of action here; we just obey the number on the face of the die.
+The stochastic sequences from the snakes and ladders problem will form a Markov chain. Each element in the sequence satisfy the Markov property. Therefore, the underlying stochastic sequence is a Markov process. It is important to note that there is no notion of action here; we just obey the number on the face of the die.
 
 * States stem:[\mathcal{S} = \{s_1, s_2, \dots, s_{100}\}].
 * Transition probability matrix stem:[\mathcal{P}] can be computed.
 
-At time step stem:[t], say we are at state stem:[s_{36}]. We can go to any of the next 6 states depending upon the outcome of the die roll. So from stem:[s_{36}], the sequence of states that we visit is a stochastic sequence governed by a transition probability matrix. As all the states satisfy the Markov property, every possible sequence forms a Markov Chain.
+At time step stem:[t], say we are at state stem:[s_{11}]. We can go to any of the next 6 states depending upon the outcome of the die roll. That is, we can go to any of these states stem:[\{s_{12}, s_{13}, s_{14}, s_{15}, s_{16}, s_7 \}] with a probability of stem:[\frac{1}{6}]. Note the state stem:[s_{17}] and stem:[s_7] are equivalent states.
 
 The objective is to reach state stem:[s_{100}] in as less number of die rolls as possible. Can we formulate the game of Snakes and Ladders as a MRP? To do so we need to define a suitable reward function stem:[\mathcal{R}] and a discounting factor stem:[\gamma].
 
@@ -68,8 +68,7 @@ G_t = r_{t+1} + \gamma r_{t+2} + \gamma^2 r_{t+3} + \dots = \sum_{k=0}^{\infty} 
 
 Now, stem:[G_t] is the total discounted return starting from time stem:[t]. The immediate reward stem:[r_{t+1}] is given the full value, and the future rewards are discounted.
 
-* If stem:[\gamma < 1], then the infinite sum has a finite value, provided the rewards are bounded. If stem:[\gamma=1] in such a setting,
-the sum diverges (with positive and constant rewards). So, in an infinite horizon setting, we *always* set stem:[\gamma < 1]. In finite or episodic (guaranteed termination in finite time) settings, where all possible sequences terminate, we can use stem:[\gamma=1].
+* If stem:[\gamma < 1], then the infinite sum has a finite value, provided the rewards are bounded. If stem:[\gamma=1] in such a setting  (with positive and constant rewards), the sum diverges. So, in an infinite horizon setting, we *always* set stem:[\gamma < 1]. In finite or episodic (guaranteed termination in finite time) settings, where all possible sequences terminate, we can use stem:[\gamma=1].
 
 * If stem:[\gamma] close to 0, the agent is concerned only with immediate reward (myopic).
 
@@ -83,7 +82,7 @@ stem:[\gamma] helps us
 
 NOTE: Even if stem:[\gamma=0.9], the importance given to, say stem:[r_{t+10}], will become negligible. So, we don't worry about the future that is very far from now.
 
-Being in state stem:[s_t], we may know stem:[r_{t+1}], but we never know about the future rewards. The future rewards stem:[\{r_{t+2}, r_{t+3}, \dots\}] can take any value. Their value depends on the state stem:[\{s_{t+1}, s_{t+2}, \dots\}] that we see respectively. Therefore, stem:[G_t] becomes a random variable at time stem:[t]. The value of stem:[G_t] depends on the realization of the rewards stem:[\{r_{t+2}, r_{t+3}, \dots\}] which in turn depends on the states stem:[\{s_{t+1}, s_{t+2}, \dots\}].
+Being in state stem:[s_t], we may know stem:[r_{t+1}], but we never know about the future rewards. The future rewards stem:[\{r_{t+2}, r_{t+3}, \dots\}] can take any value; they are all random variables. Their value depends on the state stem:[\{s_{t+1}, s_{t+2}, \dots\}] that we see respectively. Therefore, stem:[G_t] becomes a random variable at time stem:[t]. The value of stem:[G_t] depends on the realization of the rewards stem:[\{r_{t+2}, r_{t+3}, \dots\}] which in turn depends on the states stem:[\{s_{t+1}, s_{t+2}, \dots\}].
 
 === Assigning Rewards and Discount Factor ===
 For the snakes and ladders problem, how can we assign rewards to each state so that our objective of reaching state stem:[s_{100}] in as less number of die rolls as possible is achieved?
@@ -117,7 +116,7 @@ The value function stem:[V(s)] of state stem:[s \in \mathcal{S}] is defined as
 V(s) = \mathbb{E}(G_t \, | \, S_t = s) = \mathbb{E} \left( \sum_{k=0}^{\infty} \gamma^k r_{t+k+1} \, | \, S_t = s \right)
 ++++
 
-At time step stem:[t], we are in state stem:[s]. From here, there are so many possible sequences to reach the goal state. In the snakes and ladders example, every sequence ends as we reach the goal state. In general cases, we may have to wait for an infinite amount of time for the sequence to end. In either cases, the summation converges and each such sequence has a cumulative reward stem:[G_t]. The value for being in state stem:[s_t] is the average of all those stem:[G_t]'s. The value function stem:[V(s)] determines the value of being in state stem:[s]. It measures the expected total discounted rewards we get from being at state stem:[s].
+At time step stem:[t], we are in state stem:[s]. From here, there are so many possible sequences to reach the goal state. In the snakes and ladders example, every sequence ends as we reach the goal state. In general cases, we may have to wait for an infinite amount of time for the sequence to end. In either cases, the summation converges and each such sequence has a cumulative reward stem:[G_t]. The value for being in state stem:[s_t] is the average of all those stem:[G_t]'s. The expectation is over all possible trajectories from stem:[s]. The value function stem:[V(s)] determines the value of being in state stem:[s]. It measures the expected total discounted returns we get from being at state stem:[s].
 
 IMPORTANT: stem:[V(s)] is independent of time stem:[t]; it doesn't matter when we reach a state, the value of the state always remains the same.
 
